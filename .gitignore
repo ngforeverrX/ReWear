@@ -1,0 +1,6 @@
+# File konfigurasi lokal
+/config/koneksi.php
+
+# Gambar hasil upload pengguna
+/uploads/products/*
+!/uploads/products/.gitkeep
