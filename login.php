@@ -10,13 +10,12 @@ if (isset($_POST['login'])) {
     $db = new Database();
     $data = $db->get("users", ['email' => $temail]);
 
-    //cek apakah user ditemukan
+    // var_dump($temail);
     // var_dump($data);
-    // exit;
-    // var_dump(password_verify($tpassword, $data['password']));
+    // var_dump(md5($tpassword));
     // exit;
 
-    if (str_ends_with($temail,'@mhs.uinsaizu.ac.id') && $data && md5($tpassword) == $data['password']) {
+    if (str_ends_with($temail, '@mhs.uinsaizu.ac.id') && $data && md5($tpassword) == $data['password']) {
         $role = $data['role'];
         if (in_array($role, ['admin', 'user'])) {
             session_regenerate_id(true);

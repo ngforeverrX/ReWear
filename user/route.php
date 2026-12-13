@@ -1,16 +1,29 @@
 <?php
 
-$page = $_GET['page'] ?? 'katalog';
+$p = $_GET['page'] ?? 'katalog';
 
-$allowed_pages = [
-    'katalog',
-    'jual_produk',
-    'edit_produk',
-    'hapus_produk'
-];
+switch ($p) {
+    case 'katalog':
+        require_once 'pages/katalog.php';
+        break;
 
-if (in_array($page, $allowed_pages)) {
-    require_once "pages/$page.php";
-} else {
-    echo "<h2>Halaman tidak ditemukan.</h2>";
+    case 'jual_produk':
+        require_once 'pages/jual_produk.php';
+        break;
+
+    case 'kelola_produk':
+        require_once 'pages/kelola_produk.php';
+        break;
+
+    case 'edit_produk':
+        require_once 'pages/edit_produk.php';
+        break;
+
+    case 'hapus_produk':
+        require_once 'pages/hapus_produk.php';
+        break;
+        
+    default:
+        echo "<h2>Halaman tidak ditemukan.</h2>";
+        break;
 }

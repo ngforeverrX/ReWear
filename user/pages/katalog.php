@@ -229,11 +229,6 @@ if ($cari != '') {
               <?= htmlspecialchars($k['nama_kategori']) ?>
               </buton>
             <?php endforeach; ?>
-            <!-- <button class="filter" data-filter="" role="tab" aria-selected="false">Elektronik</button>
-          <button class="filter" data-filter="home" role="tab" aria-selected="false">Fashion</button>
-          <button class="filter" data-filter="fashion" role="tab" aria-selected="false">Buku</button>
-          <button class="filter" data-filter="sports" role="tab" aria-selected="false">Perlengkapan Kuliah</button>
-          <button class="filter" data-filter="beauty" role="tab" aria-selected="false">Aksesoris</button> -->
         </div>
 
         <div class="pgrid" data-products id="produk">

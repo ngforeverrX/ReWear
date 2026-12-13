@@ -1,5 +1,11 @@
 <?php
 session_start();
+
+if (!isset($_SESSION['id_user'])) {
+    header('Location: ../login.php');
+    exit;
+}
+
 require_once '../config/koneksi.php';
 
 $db = new Database();
@@ -78,13 +84,13 @@ $kategori = $db->show('kategori');
 
                 <div class="emp-nav__actions">
                     <!-- <a href="#" class="emp-iconlink" aria-label="Wishlist">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="M12 20s-7-4.35-9.2-8.3C1.1 8.4 2.6 5 6 5c2 0 3.2 1.2 4 2.3C10.8 6.2 12 5 14 5c3.4 0 4.9 3.4 3.2 6.7C19 15.65 12 20 12 20Z"
-                stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-            </svg>
-            <span class="visually-hidden">Wishlist</span>
-          </a> -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                    d="M12 20s-7-4.35-9.2-8.3C1.1 8.4 2.6 5 6 5c2 0 3.2 1.2 4 2.3C10.8 6.2 12 5 14 5c3.4 0 4.9 3.4 3.2 6.7C19 15.65 12 20 12 20Z"
+                    stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+                <span class="visually-hidden">Wishlist</span>
+            </a> -->
                     <a href="index.php?page=jual_produk" class="emp-iconlink" aria-label="Account">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8" />
@@ -92,6 +98,10 @@ $kategori = $db->show('kategori');
                                 stroke-linecap="round" />
                         </svg>
                         <span class="visually-hidden">Account</span>
+                    </a>
+                    <a href="/ReWear/logout.php" class="emp-iconlink" aria-label="Log out">
+                        <ion-icon name="log-out-outline"></ion-icon>
+                        <span class="visually-hidden">Log out</span>
                     </a>
                     <button type="button" class="emp-cartpill" data-cart-open aria-label="Open cart">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -116,7 +126,7 @@ $kategori = $db->show('kategori');
                         <!-- <span class="emp-cartpill__count" data-cart-count>0</span> -->
                     </a>
 
-                    <a href="index.php?page=jual_produk" class="emp-cartpill">
+                    <a href="index.php?page=kelola_produk" class="emp-cartpill">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <path d="M4 6h16l-1.4 8.1a2 2 0 0 1-2 1.7H7.4a2 2 0 0 1-2-1.7L4 6Z" stroke="currentColor"
                                 stroke-width="1.8" stroke-linejoin="round" />
@@ -155,11 +165,11 @@ $kategori = $db->show('kategori');
                     <?php } ?>
 
                     <!-- <li><a href="#products" data-filter-link="electronics"><?= $kategori[''] ?></a></li>
-          <li><a href="#products" data-filter-link="home">Home &amp; Living</a></li>
-          <li><a href="#products" data-filter-link="fashion">Fashion</a></li>
-          <li><a href="#products" data-filter-link="sports">Sports</a></li>
-          <li><a href="#products" data-filter-link="beauty">Beauty</a></li>
-          <li><a href="#deals" class="emp-catbar__deal">Deals</a></li> -->
+            <li><a href="#products" data-filter-link="home">Home &amp; Living</a></li>
+            <li><a href="#products" data-filter-link="fashion">Fashion</a></li>
+            <li><a href="#products" data-filter-link="sports">Sports</a></li>
+            <li><a href="#products" data-filter-link="beauty">Beauty</a></li>
+            <li><a href="#deals" class="emp-catbar__deal">Deals</a></li> -->
                 </ul>
             </div>
         </div>
@@ -246,7 +256,7 @@ $kategori = $db->show('kategori');
                             <li><a href="#products" data-filter-link="electronics">Electronics</a></li>
                             <li><a href="#products" data-filter-link="home">Home &amp; Living</a></li>
                             <li><a href="#products" data-filter-link="fashion">Fashion</a></li>
-                            <li><a href="#products" data-filter-link="sports">Sports</a></li>
+                            <li><a href="#products" pwddata-filter-link="sports">Sports</a></li>
                             <li><a href="#deals">Today's deals</a></li>
                         </ul>
                     </div>
@@ -276,11 +286,11 @@ $kategori = $db->show('kategori');
                 <p>&copy; 2026 ReWear. Barang Lama, Manfaat Baru.
                     <!-- <a href="https://uicookies.com/free-html-website-templates/">Bootstrap templates</a> by uiCookies.</p> -->
                     <!-- <ul class="foot__pay" aria-label="Accepted payment methods">
-          <li>Visa</li>
-          <li>Mastercard</li>
-          <li>Amex</li>
-          <li>PayPal</li>
-          <li>Apple&nbsp;Pay</li> -->
+            <li>Visa</li>
+            <li>Mastercard</li>
+            <li>Amex</li>
+            <li>PayPal</li>
+            <li>Apple&nbsp;Pay</li> -->
                     </ul>
             </div>
         </div>
@@ -299,9 +309,9 @@ $kategori = $db->show('kategori');
             </button>
         </div>
         <!-- <div class="cart__ship" data-ship-wrap>
-            <p class="cart__shipmsg" data-ship-msg>Add <strong>$49.00</strong> more for free shipping</p>
-            <div class="cart__shipbar"><span data-ship-bar style="width:0%"></span></div>
-        </div> -->
+                <p class="cart__shipmsg" data-ship-msg>Add <strong>$49.00</strong> more for free shipping</p>
+                <div class="cart__shipbar"><span data-ship-bar style="width:0%"></span></div>
+            </div> -->
         <ul class="cart__items" data-cart-items></ul>
         <div class="cart__empty" data-cart-empty>
             <p>Keranjangmu kosong</p>
@@ -324,4 +334,7 @@ $kategori = $db->show('kategori');
 
     <script src="../assets/js/vendor/bootstrap.bundle.min.js"></script>
     <script src="../assets/js/main.js"></script>
+
+    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
 </body>

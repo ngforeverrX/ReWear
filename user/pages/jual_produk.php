@@ -44,19 +44,19 @@ if (isset($_POST['jual_produk'])) {
     //menyimpan data produk ke database
     $hasil = $db->insert('produk', $data);
 
-if ($hasil == 1) {
-    echo "Data berhasil masuk database";
-} else {
-    echo "Data gagal masuk database";
-}
+    // if ($hasil == 1) {
+//     echo "Data berhasil masuk database";
+// } else {
+//     echo "Data gagal masuk database";
+// }
 
     //memindahkan gambar dari lokasi sementara ke folder uploads/products
     if (!empty($gambar)) {
         move_uploaded_file($tfile['tmp_name'], __DIR__ . '/../../uploads/products/' . $gambar);
     }
 
-    // echo "<script>alert('Produk berhasil dijual!');</script>";
-    // echo "<script>window.location.assign(index.php?page=katalog);</script>";
+    echo "<script>alert('Produk berhasil dijual!');</script>";
+    echo "<script>window.location.assign(index.php?page=katalog);</script>";
 }
 ?>
 
@@ -75,7 +75,8 @@ if ($hasil == 1) {
 
                 <div class="mb-3">
                     <label class="form-label">Nama Produk</label>
-                    <input type="text" name="nama_produk" class="form-control" placeholder="Masukkan nama produk" required>
+                    <input type="text" name="nama_produk" class="form-control" placeholder="Masukkan nama produk"
+                        required>
                 </div>
 
                 <div class="mb-3">
