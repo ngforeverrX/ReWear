@@ -44,19 +44,16 @@ $produk = $db->sql("
                             </svg>
                         </button> -->
 
-                        <a href="../routes/web.php?page=detail_produk.php?id_produk=<?= $d['id_produk'] ?>"
-                            class="pcard__imglink">
+                        <a class="pcard__imglink">
                             <img src="../uploads/products/<?= htmlspecialchars($d['gambar']) ?>" width="300" height="300"
                                 loading="lazy" alt="<?= htmlspecialchars($d['nama_produk']) ?>">
                         </a>
-
-
                     </div>
 
                     <div class="pcard__body">
                         <span class="pcard__cat"><?= htmlspecialchars($d['nama_kategori']) ?></span>
                         <h3 class="pcard__title">
-                            <a href="detail_produk.php?id_produk=<?= $d['id_produk'] ?>">
+                            <a class="<?= $d['id_produk'] ?>">
                                 <?= htmlspecialchars($d['nama_produk']) ?>
                             </a>
                         </h3>
@@ -69,19 +66,30 @@ $produk = $db->sql("
                             <!-- <span class='price-was'>$179.00</span> -->
                         </div>
 
-                        <div class="btn-group d-flex mb-2" role="group" aria-label="Basic mixed styles example">
-                            <a href="index.php?page=hapus_produk&id_produk=<?= $d['id_produk'] ?>"
-                                onclick="return confirm('Yakin ingin menghapus produk ini?, penghapusan tidak bisa dibatalkan!');"
-                                button type="button" class="btn btn-danger w-50">Hapus</a>
-                            <a href="index.php?page=edit_produk&id_produk=<?= $d['id_produk'] ?>" button type="button"
-                                class="btn btn-warning w-50">Edit</a>
-                        </div>
+                        <?php if ($d['status'] == 'tersedia'): ?>
+                            <div class="btn-group d-flex mb-2" role="group">
+                                <a href="index.php?page=hapus_produk&id_produk=<?= $d['id_produk'] ?>"
+                                    onclick="return confirm('Yakin ingin menghapus produk ini?, penghapusan tidak bisa dibatalkan!')"
+                                    class="btn btn-danger w-50">Hapus</a>
+
+                                <a href="index.php?page=edit_produk&id_produk=<?= $d['id_produk'] ?>"
+                                    class="btn btn-warning w-50">Edit</a>
+                            </div>
+
+                        <?php elseif ($d['status'] == 'dipesan'): ?>
+                            <div class="text-center mb-2">
+                                <span class="btn btn-warning w-100">Sedang Diproses</span>
+                            </div>
+
+                        <?php elseif ($d['status'] == 'terjual'): ?>
+                            <div class="text-center mb-2">
+                                <span class="btn btn-success w-100">Terjual</span>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 </article>
             <?php endforeach; ?>
-
         </div>
-
         <p class="pgrid__empty" data-empty hidden>Tidak ada produk ditemukan dalam kategori ini</p>
     </div>
 </section>

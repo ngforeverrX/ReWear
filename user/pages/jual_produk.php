@@ -102,9 +102,9 @@ if (isset($_POST['jual_produk'])) {
                     <label class="form-label">Kondisi Barang</label>
                     <select name="kondisi" class="form-select" required>
                         <option value="">Pilih kondisi</option>
-                        <option value="Baru">Baru</option>
-                        <option value="Seperti Baru">Seperti Baru</option>
-                        <option value="Bekas">Bekas</option>
+                        <option value="baru">Baru</option>
+                        <option value="seperti_baru">Seperti Baru</option>
+                        <option value="bekas">Bekas</option>
                     </select>
                 </div>
 

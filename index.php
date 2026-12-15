@@ -104,10 +104,11 @@ $kategori = $db->show('kategori');
             </svg>
             <span class="visually-hidden">Account</span>
           </a>
-          <a href="/ReWear/logout.php" class="emp-iconlink" aria-label="Log out">
+          <!-- <a href="/ReWear/logout.php" onclick="return confirm('Yakin ingin Log out?');" class="emp-iconlink"
+            aria-label="Log out">
             <ion-icon name="log-out-outline"></ion-icon>
             <span class="visually-hidden">Log out</span>
-          </a>
+          </a> -->
           <button type="button" class="emp-cartpill" data-cart-open aria-label="Open cart">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M4 6h16l-1.4 8.1a2 2 0 0 1-2 1.7H7.4a2 2 0 0 1-2-1.7L4 6Z" stroke="currentColor"
@@ -653,16 +654,16 @@ $kategori = $db->show('kategori');
             </span>
             <span class="emp-brand__name">ReWear</span>
           </a>
-          <p class="foot__blurb">The everything store for people who like a good deal — electronics, home,
-            fashion,
-            sports and beauty, shipped fast and fairly priced.</p>
+          <p class="foot__blurb">Temukan barang berkualitas dengan harga terjangkau. Jual, beli, dan berikan
+            kesempatan kedua bagi barang yang masih bermanfaat.</p>
           <ul class="foot__social" aria-label="Social media">
             <li><a href="#" aria-label="ReWear on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
                   aria-hidden="true">
                   <path
                     d="M18.9 2H22l-7.3 8.4L23 22h-6.8l-5.3-6.9L4.8 22H2l7.8-9L1.5 2h6.9l4.8 6.3L18.9 2Zm-2.4 18h1.9L7.6 4H5.6l10.9 16Z" />
                 </svg></a></li>
-            <li><a href="#" aria-label="ReWear on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+            <li><a href="https://www.instagram.com/ngumarrkh_?hvrq=MXAwN2txc2NsbHRlcg==" target="_blank"
+                aria-label="ReWear on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
                   aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8" />
                   <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />

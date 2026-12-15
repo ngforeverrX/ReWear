@@ -4,3 +4,6 @@
 # Gambar hasil upload pengguna
 /uploads/products/*
 !/uploads/products/.gitkeep
+
+# file database sql
+/databases/rewear.sql

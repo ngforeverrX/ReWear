@@ -1,7 +1,6 @@
 <?php
 session_start();
 require_once 'config/koneksi.php';
-$error = '';
 
 if (isset($_POST['login'])) {
     $temail = trim($_POST['temail']);
@@ -31,14 +30,14 @@ if (isset($_POST['login'])) {
                 header("Location: admin/index.php");
             }
             exit;
-        } else {
-            $error = "Role tidak valid.";
         }
     } else {
-        $error = "Email atau password salah.";
+        echo "<script>alert('Email atau password salah!');</script>";
     }
 }
 ?>
+
+
 
 <!doctype html>
 <html lang="en">

@@ -1,25 +1,28 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['id_user'])) {
+if (!isset($_SESSION['id_user']) || $_SESSION['role'] != 'user') {
     header('Location: ../login.php');
     exit;
 }
-
 require_once '../config/koneksi.php';
 
 $db = new Database();
 $kategori = $db->show('kategori');
+$id_user = $_SESSION['id_user'];
+$user = $db->sql("
+    SELECT * FROM users
+    WHERE id_user = '$id_user'
+");
+$user = $user[0];
 ?>
 
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <script>document.documentElement.classList.add('js')</script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>ReWear — Barang lama manfaat baru</title>
 
     <meta name="description" content="ReWear — Barang lama manfaat baru">
@@ -44,8 +47,12 @@ $kategori = $db->show('kategori');
         <div class="container announce__inner">
             <p class="announce__msg"><span aria-hidden="true">✦&nbsp; Setiap barang punya kesempatan kedua.</p>
             <div class="announce__links">
-                <a href="#">Track order</a>
-                <a href="#">Help</a>
+                <p class="announce__msg">
+                    <span aria-hidden="true">
+                        Tetap semangat kuliahnya, <?= $user['nama'] ?>!
+                        <ion-icon name="heart"></ion-icon>
+                    </span>
+                </p>
                 <!-- <span class="announce__cc" aria-label="Currency">USD $</span> -->
             </div>
         </div>
@@ -91,7 +98,7 @@ $kategori = $db->show('kategori');
                 </svg>
                 <span class="visually-hidden">Wishlist</span>
             </a> -->
-                    <a href="index.php?page=jual_produk" class="emp-iconlink" aria-label="Account">
+                    <a href="#" class="emp-iconlink" aria-label="Account">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8" />
                             <path d="M5 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5" stroke="currentColor" stroke-width="1.8"
@@ -99,7 +106,8 @@ $kategori = $db->show('kategori');
                         </svg>
                         <span class="visually-hidden">Account</span>
                     </a>
-                    <a href="/ReWear/logout.php" class="emp-iconlink" aria-label="Log out">
+                    <a href="/ReWear/logout.php" onclick="return confirm('Yakin ingin Log out?');" class="emp-iconlink"
+                        aria-label="Log out">
                         <ion-icon name="log-out-outline"></ion-icon>
                         <span class="visually-hidden">Log out</span>
                     </a>
@@ -110,8 +118,8 @@ $kategori = $db->show('kategori');
                             <circle cx="9" cy="20" r="1.4" fill="currentColor" />
                             <circle cx="17" cy="20" r="1.4" fill="currentColor" />
                         </svg>
-                        <span class="emp-cartpill__label">Keranjang</span>
-                        <span class="emp-cartpill__count" data-cart-count>0</span>
+                        <span class="emp-cartpill__label">Pesanan</span>
+
                     </button>
 
                     <a href="index.php?page=jual_produk" class="emp-cartpill">
@@ -220,16 +228,16 @@ $kategori = $db->show('kategori');
                         </span>
                         <span class="emp-brand__name">ReWear</span>
                     </a>
-                    <p class="foot__blurb">The everything store for people who like a good deal — electronics, home,
-                        fashion,
-                        sports and beauty, shipped fast and fairly priced.</p>
+                    <p class="foot__blurb">Temukan barang berkualitas dengan harga terjangkau. Jual, beli, dan berikan
+                        kesempatan kedua bagi barang yang masih bermanfaat.</p>
                     <ul class="foot__social" aria-label="Social media">
                         <li><a href="#" aria-label="ReWear on X"><svg width="18" height="18" viewBox="0 0 24 24"
                                     fill="currentColor" aria-hidden="true">
                                     <path
                                         d="M18.9 2H22l-7.3 8.4L23 22h-6.8l-5.3-6.9L4.8 22H2l7.8-9L1.5 2h6.9l4.8 6.3L18.9 2Zm-2.4 18h1.9L7.6 4H5.6l10.9 16Z" />
                                 </svg></a></li>
-                        <li><a href="#" aria-label="ReWear on Instagram"><svg width="18" height="18" viewBox="0 0 24 24"
+                        <li><a href="https://www.instagram.com/ngumarrkh_?hvrq=MXAwN2txc2NsbHRlcg==" target="_blank"
+                                aria-label="ReWear on Instagram"><svg width="18" height="18" viewBox="0 0 24 24"
                                     fill="none" aria-hidden="true">
                                     <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor"
                                         stroke-width="1.8" />
@@ -301,7 +309,7 @@ $kategori = $db->show('kategori');
     <aside class="cart" id="cartDrawer" aria-label="Shopping cart" aria-modal="true" role="dialog" aria-hidden="true"
         tabindex="-1">
         <div class="cart__head">
-            <h2 class="cart__title">Keranjangmu &nbsp;<span data-cart-count-text>(0)</span></h2>
+            <h2 class="cart__title">Pesanan &nbsp;</h2>
             <button type="button" class="cart__close" data-cart-close aria-label="Close cart">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -314,18 +322,33 @@ $kategori = $db->show('kategori');
             </div> -->
         <ul class="cart__items" data-cart-items></ul>
         <div class="cart__empty" data-cart-empty>
-            <p>Keranjangmu kosong</p>
+            <a href="index.php?page=riwayat_pesanan" class="emp-cartpill">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 6h16l-1.4 8.1a2 2 0 0 1-2 1.7H7.4a2 2 0 0 1-2-1.7L4 6Z" stroke="currentColor"
+                        stroke-width="1.8" stroke-linejoin="round" />
+                    <circle cx="9" cy="20" r="1.4" fill="currentColor" />
+                    <circle cx="17" cy="20" r="1.4" fill="currentColor" />
+                </svg>
+                <span class="emp-cartpill__label">Pesanan saya
+                </span>
+                <!-- <span class="emp-cartpill__count" data-cart-count>0</span> -->
+            </a>
+
+            <a href="index.php?page=pesanan_masuk" class="emp-cartpill">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 6h16l-1.4 8.1a2 2 0 0 1-2 1.7H7.4a2 2 0 0 1-2-1.7L4 6Z" stroke="currentColor"
+                        stroke-width="1.8" stroke-linejoin="round" />
+                    <circle cx="9" cy="20" r="1.4" fill="currentColor" />
+                    <circle cx="17" cy="20" r="1.4" fill="currentColor" />
+                </svg>
+                <span class="emp-cartpill__label">Pesanan masuk
+                </span>
+                <!-- <span class="emp-cartpill__count" data-cart-count>0</span> -->
+            </a>
+            <p>Pesananmu kosong</p>
             <button type="button" class="btn-emp btn-emp--ghost" data-cart-close>Mulai belanja</button>
         </div>
-        <div class="cart__foot" data-cart-foot hidden>
-            <div class="cart__subtotal">
-                <span>Subtotal</span>
-                <strong data-cart-subtotal></strong>
-            </div>
-            <!-- <p class="cart__note">Shipping &amp; taxes calculated at checkout.</p> -->
-            <button type="button" class="btn-emp btn-emp--primary btn-emp--block">Checkout</button>
-            <button type="button" class="cart__continue" data-cart-close>Lanjutkan belanja</button>
-        </div>
+
     </aside>
 
     <!-- Toasts -->
@@ -338,3 +361,4 @@ $kategori = $db->show('kategori');
     <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
 </body>
+</html>
