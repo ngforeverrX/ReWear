@@ -1,7 +1,7 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+// ini_set('display_errors', 1);
+// ini_set('display_startup_errors', 1);
+// error_reporting(E_ALL);
 
 //memeriksa apakah sesi sudah dimulai
 if (session_status() === PHP_SESSION_NONE) {
@@ -27,7 +27,8 @@ if (isset($_POST['jual_produk'])) {
 
     //mengambil informasi gambar yang diupload pengguna
     $tfile = $_FILES['gambar'];
-    $gambar = basename($tfile['name']);
+    //menghilangkan duplikasi nama gambar yg sama
+    $gambar = uniqid() . '_' . basename($tfile['name']);
 
     //membuat array $data untuk mengelompokkan data sesuai kolom tabel produk
     $data = [

@@ -28,8 +28,14 @@ $produk = $produk[0];
                 Rp <?= number_format($produk['harga'], 0, ',', '.') ?>
             </h4>
 
-            <p>Kondisi: <?= htmlspecialchars($produk['kondisi']) ?></p>
-
+            <p>Kondisi: <?php if ($produk['kondisi'] == 'baru') {
+                echo 'Baru';
+            } elseif ($produk['kondisi'] == 'seperti_baru') {
+                echo 'Seperti baru';
+            } else {
+                echo 'Bekas';
+            }
+            ?></p>
             <hr>
 
             <h5>Deskripsi Produk</h5>

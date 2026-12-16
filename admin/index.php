@@ -18,6 +18,7 @@ $user = $user[0];
 
 <!doctype html>
 <html lang="id" data-bs-theme="light">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,7 +33,7 @@ $user = $user[0];
 
             try {
                 stored = localStorage.getItem(storageKey);
-            } catch (e) {}
+            } catch (e) { }
 
             let theme = 'light';
             if (stored === 'dark' || stored === 'light') {
@@ -51,7 +52,8 @@ $user = $user[0];
     <!-- Fonts -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css">
     <!-- OverlayScrollbars -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css">
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <!-- AdminLTE -->
@@ -83,48 +85,63 @@ $user = $user[0];
                         </a>
                     </li>
 
-                    <!-- Color Mode -->
+                    <!--begin::Color Mode Toggle (#6010)-->
                     <li class="nav-item dropdown">
-                        <a class="nav-link" href="#" id="bd-theme" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link" href="#" id="bd-theme" aria-label="Toggle color scheme"
+                            data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="bi bi-sun-fill" data-lte-theme-icon="light"></i>
                             <i class="bi bi-moon-fill d-none" data-lte-theme-icon="dark"></i>
                             <i class="bi bi-circle-half d-none" data-lte-theme-icon="auto"></i>
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme">
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme"
+                            style="--bs-dropdown-min-width: 8rem">
                             <li>
-                                <button class="dropdown-item" type="button" data-bs-theme-value="light">
-                                    <i class="bi bi-sun-fill me-2"></i> Light
+                                <button type="button" class="dropdown-item d-flex align-items-center"
+                                    data-bs-theme-value="light" aria-pressed="false">
+                                    <i class="bi bi-sun-fill me-2"></i>
+                                    Light
+                                    <i class="bi bi-check-lg ms-auto d-none"></i>
                                 </button>
                             </li>
                             <li>
-                                <button class="dropdown-item" type="button" data-bs-theme-value="dark">
-                                    <i class="bi bi-moon-fill me-2"></i> Dark
+                                <button type="button" class="dropdown-item d-flex align-items-center"
+                                    data-bs-theme-value="dark" aria-pressed="false">
+                                    <i class="bi bi-moon-fill me-2"></i>
+                                    Dark
+                                    <i class="bi bi-check-lg ms-auto d-none"></i>
                                 </button>
                             </li>
                             <li>
-                                <button class="dropdown-item" type="button" data-bs-theme-value="auto">
-                                    <i class="bi bi-circle-half me-2"></i> Auto
+                                <button type="button" class="dropdown-item d-flex align-items-center active"
+                                    data-bs-theme-value="auto" aria-pressed="true">
+                                    <i class="bi bi-circle-half me-2"></i>
+                                    Auto
+                                    <i class="bi bi-check-lg ms-auto d-none"></i>
                                 </button>
                             </li>
                         </ul>
                     </li>
+                    <!--end::Color Mode Toggle-->
 
                     <!-- Profile -->
                     <li class="nav-item dropdown user-menu">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                            <img src="../assets/admin-lte-v4.10.5/dist/assets/img/avatar.png" class="user-image rounded-circle shadow" alt="Admin">
+                            <img src="../assets/admin-lte-v4.10.5/dist/assets/img/avatar.png"
+                                class="user-image rounded-circle shadow" alt="Admin">
                             <span class="d-none d-md-inline"><?= htmlspecialchars($user['nama']) ?></span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                             <li class="user-header text-bg-primary">
-                                <img src="../assets/admin-lte-v4.10.5/dist/assets/img/avatar.png" class="rounded-circle shadow" alt="Admin">
+                                <img src="../assets/admin-lte-v4.10.5/dist/assets/img/avatar.png"
+                                    class="rounded-circle shadow" alt="Admin">
                                 <p>
                                     <?= htmlspecialchars($user['nama']) ?>
                                     <small>Administrator ReWear</small>
                                 </p>
                             </li>
                             <li class="user-footer">
-                                <a href="../logout.php" class="btn btn-outline-danger float-end" onclick="return confirm('Yakin ingin Log out?')">
+                                <a href="../logout.php" class="btn btn-outline-danger float-end"
+                                    onclick="return confirm('Yakin ingin Log out?')">
                                     Logout
                                 </a>
                             </li>
@@ -139,7 +156,7 @@ $user = $user[0];
             <!-- Brand -->
             <div class="sidebar-brand">
                 <a href="index.php?page=dashboard" class="brand-link">
-                    <img src="../assets/images/icon/icon2.png" alt="ReWear" class="brand-image opacity-75 shadow">
+                    <ion-icon name="bag-outline" style="color: #ffffff;"></ion-icon>
                     <span class="brand-text fw-light">ReWear Admin</span>
                 </a>
             </div>
@@ -147,7 +164,9 @@ $user = $user[0];
             <!-- Sidebar Search -->
             <div class="sidebar-search" role="search">
                 <label for="sidebar-search-input" class="visually-hidden">Filter menu</label>
-                <input type="search" id="sidebar-search-input" class="form-control form-control-sm" placeholder="Filter menu..." autocomplete="off" data-lte-toggle="sidebar-search" data-lte-target="#navigation">
+                <input type="search" id="sidebar-search-input" class="form-control form-control-sm"
+                    placeholder="Filter menu..." autocomplete="off" data-lte-toggle="sidebar-search"
+                    data-lte-target="#navigation">
                 <p class="fs-7 text-secondary mt-2 mb-0" data-lte-search-empty role="status" hidden>
                     Menu tidak ditemukan.
                 </p>
@@ -156,12 +175,14 @@ $user = $user[0];
             <!-- Sidebar Menu -->
             <div class="sidebar-wrapper">
                 <nav class="mt-2">
-                    <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" id="navigation">
+                    <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false"
+                        id="navigation">
                         <li class="nav-header">MENU UTAMA</li>
 
                         <!-- Dashboard -->
                         <li class="nav-item">
-                            <a href="index.php?page=dashboard" class="nav-link <?= (!isset($_GET['page']) || $_GET['page'] == 'dashboard') ? 'active' : '' ?>">
+                            <a href="index.php?page=dashboard"
+                                class="nav-link <?= (!isset($_GET['page']) || $_GET['page'] == 'dashboard') ? 'active' : '' ?>">
                                 <i class="nav-icon bi bi-speedometer"></i>
                                 <p>Dashboard</p>
                             </a>
@@ -169,17 +190,10 @@ $user = $user[0];
 
                         <!-- Daftar Pengguna -->
                         <li class="nav-item">
-                            <a href="index.php?page=daftar_pengguna" class="nav-link <?= (isset($_GET['page']) && $_GET['page'] == 'daftar_pengguna') ? 'active' : '' ?>">
+                            <a href="index.php?page=daftar_pengguna"
+                                class="nav-link <?= (isset($_GET['page']) && $_GET['page'] == 'daftar_pengguna') ? 'active' : '' ?>">
                                 <i class="nav-icon bi bi-people"></i>
                                 <p>Daftar Pengguna</p>
-                            </a>
-                        </li>
-
-                        <!-- Kelola Produk -->
-                        <li class="nav-item">
-                            <a href="index.php?page=produk" class="nav-link <?= (isset($_GET['page']) && $_GET['page'] == 'produk') ? 'active' : '' ?>">
-                                <i class="nav-icon bi bi-box-seam"></i>
-                                <p>Kelola Produk</p>
                             </a>
                         </li>
                     </ul>
@@ -246,12 +260,6 @@ $user = $user[0];
         </footer>
     </div>
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
-    <script src="../assets/admin-lte-v4.10.5/dist/js/adminlte.js"></script>
-
     <!-- OverlayScrollbars Configuration -->
     <script>
         const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
@@ -261,7 +269,7 @@ $user = $user[0];
             scrollbarClickScroll: true,
         };
 
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const sidebarWrapper = document.querySelector(SELECTOR_SIDEBAR_WRAPPER);
             const isMobile = window.innerWidth <= 992;
 
@@ -278,8 +286,10 @@ $user = $user[0];
             }
         });
     </script>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.5/dist/js/adminlte.min.js"></script>
     <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
 </body>
+
 </html>

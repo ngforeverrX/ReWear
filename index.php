@@ -110,11 +110,13 @@ $kategori = $db->show('kategori');
             <span class="visually-hidden">Log out</span>
           </a> -->
           <button type="button" class="emp-cartpill" data-cart-open aria-label="Open cart">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 6h16l-1.4 8.1a2 2 0 0 1-2 1.7H7.4a2 2 0 0 1-2-1.7L4 6Z" stroke="currentColor"
-                stroke-width="1.8" stroke-linejoin="round" />
-              <circle cx="9" cy="20" r="1.4" fill="currentColor" />
-              <circle cx="17" cy="20" r="1.4" fill="currentColor" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-shopping-cart preview-icon">
+              <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" />
+              <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" />
+              <circle cx="18" cy="20" r="2" />
+              <circle cx="8" cy="20" r="2" />
             </svg>
             <span class="emp-cartpill__label">Keranjang</span>
             <span class="emp-cartpill__count" data-cart-count>0</span>
@@ -122,11 +124,13 @@ $kategori = $db->show('kategori');
 
           <a href="<?= isset($_SESSION['id_user']) ? 'user/index.php?page=jual_produk' : 'login.php' ?>"
             class="emp-cartpill">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 6h16l-1.4 8.1a2 2 0 0 1-2 1.7H7.4a2 2 0 0 1-2-1.7L4 6Z" stroke="currentColor"
-                stroke-width="1.8" stroke-linejoin="round" />
-              <circle cx="9" cy="20" r="1.4" fill="currentColor" />
-              <circle cx="17" cy="20" r="1.4" fill="currentColor" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-store preview-icon">
+              <path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" />
+              <path
+                d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" />
+              <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" />
             </svg>
             <span class="emp-cartpill__label">Jual produk
             </span>
@@ -135,11 +139,16 @@ $kategori = $db->show('kategori');
 
           <a href="<?= isset($_SESSION['id_user']) ? 'user/index.php?page=kelola_produk' : 'login.php' ?>"
             class="emp-cartpill">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 6h16l-1.4 8.1a2 2 0 0 1-2 1.7H7.4a2 2 0 0 1-2-1.7L4 6Z" stroke="currentColor"
-                stroke-width="1.8" stroke-linejoin="round" />
-              <circle cx="9" cy="20" r="1.4" fill="currentColor" />
-              <circle cx="17" cy="20" r="1.4" fill="currentColor" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-package-search preview-icon">
+              <path d="M12 22V12" />
+              <path d="M20.27 18.27 22 20" />
+              <path
+                d="M21 10.498V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l.98-.559" />
+              <path d="M3.29 7 12 12l8.71-5" />
+              <path d="m7.5 4.27 8.997 5.148" />
+              <circle cx="18.5" cy="16.5" r="2.5" />
             </svg>
             <span class="emp-cartpill__label">Kelola produk
             </span>
@@ -342,9 +351,9 @@ $kategori = $db->show('kategori');
             <p class="deal__desc">Active noise cancelling, 36-hour battery with the case, and a secure sport fit. Our
               lowest price of the season — only for the next few hours.</p>
             <div class="deal__price">
-              <span class="price-now">$59.00</span>
-              <span class="price-was">$99.00</span>
-              <span class="price-save">Save 40%</span>
+              <span class="price-now">Rp 100.000</span>
+              <span class="price-was">Rp 150.000</span>
+              <span class="price-save">Save 33,3%</span>
             </div>
             <div class="deal__count" role="timer" aria-live="off" aria-label="Time remaining on this deal">
               <div class="cd" data-countdown>
@@ -416,7 +425,7 @@ $kategori = $db->show('kategori');
                         stroke='currentColor' stroke-width='1.8' stroke-linejoin='round' />
                     </svg>
                   </button> -->
-                  <a href='routes/web.php?page=detail_produk&id_produk=<?= $d['id_produk'] ?>' class='pcard__imglink'>
+                  <a href="<?= 'login.php' ?>" class='pcard__imglink'>
                     <img src='uploads/products/<?= htmlspecialchars($d['gambar']) ?>' width='300' height='300'
                       loading='lazy' alt='<?= htmlspecialchars($d['nama_produk'], ENT_QUOTES, 'UTF-8') ?>'>
                   </a>
@@ -429,7 +438,7 @@ $kategori = $db->show('kategori');
                 <div class='pcard__body'>
                   <span class='pcard__cat'><?= htmlspecialchars($d['nama_kategori']) ?></span>
                   <h3 class='pcard__title'>
-                    <a href="routes/web.php?page=detail_produk&id_produk=<?= $d['id_produk'] ?>">
+                    <a href="<?= 'login.php' ?>">
                       <?= htmlspecialchars($d['nama_produk']) ?></a>
                   </h3>
                   <!-- <div class='pcard__rate'><span class='stars' style='--rate:96%' aria-hidden='true'></span><span
@@ -465,63 +474,63 @@ $kategori = $db->show('kategori');
         </div>
         <div class="scroller" data-scroller tabindex="0" role="group" aria-label="Best sellers, scrollable">
           <article class="scard">
-            <a href="product.html" class="scard__img"><img src="assets/images/best-speaker.jpg" width="240" height="240"
+            <a href="login.php" class="scard__img"><img src="assets/images/best-speaker.jpg" width="240" height="240"
                 loading="lazy" alt="Portable Bluetooth speaker in forest green"></a>
             <div class="scard__body">
-              <h3 class="scard__title"><a href="product.html">Boom Mini Speaker</a></h3>
+              <h3 class="scard__title"><a href="login.php">Boom Mini Speaker</a></h3>
               <div class="pcard__rate"><span class="stars" style="--rate:96%" aria-hidden="true"></span><span
                   class="pcard__rnum">4.8</span></div>
-              <span class="price-now">$45.00</span>
+              <span class="price-now">Rp 50.000</span>
             </div>
           </article>
           <article class="scard">
-            <a href="product.html" class="scard__img"><img src="assets/images/best-backpack.jpg" width="240"
-                height="240" loading="lazy" alt="Everyday commuter backpack in slate grey"></a>
+            <a href="login.php" class="scard__img"><img src="assets/images/best-backpack.jpg" width="240" height="240"
+                loading="lazy" alt="Everyday commuter backpack in slate grey"></a>
             <div class="scard__body">
-              <h3 class="scard__title"><a href="product.html">Transit Commuter Backpack</a></h3>
+              <h3 class="scard__title"><a href="login.php">Transit Commuter Backpack</a></h3>
               <div class="pcard__rate"><span class="stars" style="--rate:94%" aria-hidden="true"></span><span
                   class="pcard__rnum">4.7</span></div>
-              <span class="price-now">$68.00</span>
+              <span class="price-now">Rp 80.000</span>
             </div>
           </article>
           <article class="scard">
-            <a href="product.html" class="scard__img"><img src="assets/images/best-bottle.jpg" width="240" height="240"
+            <a href="login.php" class="scard__img"><img src="assets/images/best-bottle.jpg" width="240" height="240"
                 loading="lazy" alt="Insulated stainless steel water bottle"></a>
             <div class="scard__body">
-              <h3 class="scard__title"><a href="product.html">Hydra Insulated Bottle</a></h3>
+              <h3 class="scard__title"><a href="login.php">Hydra Insulated Bottle</a></h3>
               <div class="pcard__rate"><span class="stars" style="--rate:92%" aria-hidden="true"></span><span
                   class="pcard__rnum">4.6</span></div>
-              <span class="price-now">$24.00</span>
+              <span class="price-now">Rp 30.000</span>
             </div>
           </article>
           <article class="scard">
-            <a href="product.html" class="scard__img"><img src="assets/images/best-keyboard.jpg" width="240"
-                height="240" loading="lazy" alt="Compact mechanical keyboard in white and grey"></a>
+            <a href="login.php" class="scard__img"><img src="assets/images/best-keyboard.jpg" width="240" height="240"
+                loading="lazy" alt="Compact mechanical keyboard in white and grey"></a>
             <div class="scard__body">
-              <h3 class="scard__title"><a href="product.html">Clack Mechanical Keyboard</a></h3>
+              <h3 class="scard__title"><a href="login.php">Clack Mechanical Keyboard</a></h3>
               <div class="pcard__rate"><span class="stars" style="--rate:98%" aria-hidden="true"></span><span
                   class="pcard__rnum">4.9</span></div>
-              <span class="price-now">$79.00</span>
+              <span class="price-now">Rp 100.000</span>
             </div>
           </article>
           <article class="scard">
-            <a href="product.html" class="scard__img"><img src="assets/images/best-planter.jpg" width="240" height="240"
+            <a href="login.php" class="scard__img"><img src="assets/images/best-planter.jpg" width="240" height="240"
                 loading="lazy" alt="Ceramic planter with a small potted plant"></a>
             <div class="scard__body">
-              <h3 class="scard__title"><a href="product.html">Terra Ceramic Planter</a></h3>
+              <h3 class="scard__title"><a href="login.php">Terra Ceramic Planter</a></h3>
               <div class="pcard__rate"><span class="stars" style="--rate:90%" aria-hidden="true"></span><span
                   class="pcard__rnum">4.5</span></div>
-              <span class="price-now">$32.00</span>
+              <span class="price-now">Rp 50.000</span>
             </div>
           </article>
           <article class="scard">
-            <a href="product.html" class="scard__img"><img src="assets/images/best-sunglasses.jpg" width="240"
-                height="240" loading="lazy" alt="Classic tortoiseshell sunglasses"></a>
+            <a href="login.php" class="scard__img"><img src="assets/images/best-sunglasses.jpg" width="240" height="240"
+                loading="lazy" alt="Classic tortoiseshell sunglasses"></a>
             <div class="scard__body">
-              <h3 class="scard__title"><a href="product.html">Cove Polarized Sunglasses</a></h3>
+              <h3 class="scard__title"><a href="login.php">Cove Polarized Sunglasses</a></h3>
               <div class="pcard__rate"><span class="stars" style="--rate:94%" aria-hidden="true"></span><span
                   class="pcard__rnum">4.7</span></div>
-              <span class="price-now">$52.00</span>
+              <span class="price-now">Rp 30.000</span>
             </div>
           </article>
         </div>
@@ -685,11 +694,13 @@ $kategori = $db->show('kategori');
           <div class="foot__col">
             <h3>Shop</h3>
             <ul>
-              <li><a href="#products" data-filter-link="electronics">Electronics</a></li>
-              <li><a href="#products" data-filter-link="home">Home & Living</a></li>
-              <li><a href="#products" data-filter-link="fashion">Fashion</a></li>
-              <li><a href="#products" data-filter-link="sports">Sports</a></li>
-              <li><a href="#deals">Today's deals</a></li>
+              <li> <?php foreach ($kategori as $kt) { ?>
+                <li>
+                  <a href="#products" data-filter-link="<?= $kt['id_kategori'] ?>">
+                    <?= htmlspecialchars($kt['nama_kategori']) ?>
+                  </a>
+                </li>
+              <?php } ?></li>
             </ul>
           </div>
           <div class="foot__col">

@@ -171,44 +171,6 @@ if ($cari != '') {
   <!-- Deal of the day -->
   <section class="section deal" id="deals" aria-labelledby="deal-h">
     <div class="container">
-      <div class="deal__card reveal">
-        <div class="deal__media">
-          <img src="../assets/images/deal-earbuds.jpg" width="520" height="440" loading="lazy"
-            alt="Orbit Pro wireless earbuds with charging case">
-          <span class="deal__flag">Deal of the day</span>
-        </div>
-        <div class="deal__body">
-          <p class="eyebrow eyebrow--light">Today only · while stocks last</p>
-          <h2 class="deal__title" id="deal-h">Orbit Pro Wireless Earbuds</h2>
-          <!-- <div class="deal__rating" aria-label="Rated 4.9 out of 5">
-              <span class="stars" style="--rate:98%" aria-hidden="true"></span>
-              <span class="deal__reviews">4.9 (2,140 reviews)</span>
-            </div> -->
-          <p class="deal__desc">Active noise cancelling, 36-hour battery with the case, and a secure sport fit. Our
-            lowest price of the season — only for the next few hours.</p>
-          <div class="deal__price">
-            <span class="price-now">$59.00</span>
-            <span class="price-was">$99.00</span>
-            <span class="price-save">Save 40%</span>
-          </div>
-          <div class="deal__count" role="timer" aria-live="off" aria-label="Time remaining on this deal">
-            <div class="cd" data-countdown>
-              <span class="cd__unit"><b data-cd="hours">00</b><small>Hrs</small></span>
-              <span class="cd__sep">:</span>
-              <span class="cd__unit"><b data-cd="minutes">00</b><small>Min</small></span>
-              <span class="cd__sep">:</span>
-              <span class="cd__unit"><b data-cd="seconds">00</b><small>Sec</small></span>
-            </div>
-          </div>
-          <div class="deal__stock">
-            <div class="deal__stockbar"><span style="width:38%"></span></div>
-            <p><strong>76 sold</strong> · only 24 left in stock</p>
-          </div>
-          <button class="btn-emp btn-emp--primary btn-emp--lg" type="button" data-add-to-cart data-id="orbit-pro"
-            data-name="Orbit Pro Wireless Earbuds" data-price="59.00" data-img="../assets/images/deal-earbuds.jpg">Add
-            to cart · $59.00</button>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -260,9 +222,8 @@ if ($cari != '') {
                   <img src='../uploads/products/<?= htmlspecialchars($d['gambar']) ?>' width='300' height='300'
                     loading='lazy' alt='<?= $d['nama_produk'] ?>'>
                 </a>
-                <button  data-add-to-cart data-id='<?= $d['id_produk'] ?>'
-                  data-name='<?= $d['nama_produk'] ?>' data-price='<?= $d['harga'] ?>'
-                  data-img='../uploads/products/<?= htmlspecialchars($d['gambar']) ?>'>
+                <button data-add-to-cart data-id='<?= $d['id_produk'] ?>' data-name='<?= $d['nama_produk'] ?>'
+                  data-price='<?= $d['harga'] ?>' data-img='../uploads/products/<?= htmlspecialchars($d['gambar']) ?>'>
                 </button>
               </div>
               <div class='pcard__body'>
@@ -289,7 +250,7 @@ if ($cari != '') {
   </section>
 
   <!-- Best sellers scroll row -->
-  <section class="section section--tint" aria-labelledby="best-h">
+  <!-- <section class="section section--tint" aria-labelledby="best-h">
     <div class="container">
       <div class="section__head">
         <div>
@@ -366,7 +327,7 @@ if ($cari != '') {
         </article>
       </div>
     </div>
-  </section>
+  </section> -->
 
   <!-- Brand trust bar -->
   <section class="trust" aria-label="Why shop with ReWear">
@@ -460,9 +421,9 @@ if ($cari != '') {
     <div class="container">
       <div class="news__card reveal">
         <div class="news__copy">
-          <h2 class="news__title" id="news-h">Get $10 off your first order</h2>
-          <p class="news__lead">Join the list for early access to deals, restock alerts and members-only prices. One
-            email a week, unsubscribe any time.</p>
+          <h2 class="news__title" id="news-h">Dapatkan Info Terbaru!</h2>
+          <p class="news__lead">Dapatkan informasi produk terbaru, penawaran menarik, dan update aktivitas marketplace
+            ReWear langsung melalui email kampusmu.</p>
         </div>
         <form class="news__form" novalidate data-newsletter>
           <div class="news__field">

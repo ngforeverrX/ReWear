@@ -9,13 +9,13 @@ if (isset($_POST['login'])) {
     $db = new Database();
     $data = $db->get("users", ['email' => $temail]);
 
-    // var_dump($temail);
-    // var_dump($data);
-    // var_dump(md5($tpassword));
-    // exit;
+    if (
+        str_ends_with($temail, '@mhs.uinsaizu.ac.id') && $data &&
+        (password_verify($tpassword, $data['password']) || md5($tpassword) == $data['password'])
+    ) {
 
-    if (str_ends_with($temail, '@mhs.uinsaizu.ac.id') && $data && md5($tpassword) == $data['password']) {
         $role = $data['role'];
+
         if (in_array($role, ['admin', 'user'])) {
             session_regenerate_id(true);
 
@@ -37,8 +37,6 @@ if (isset($_POST['login'])) {
 }
 ?>
 
-
-
 <!doctype html>
 <html lang="en">
 
@@ -47,7 +45,7 @@ if (isset($_POST['login'])) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-    <title>Login #7</title>
+    <title>Login</title>
     <link rel="stylesheet" href="assets/css/stylecolorlib.css">
 </head>
 
@@ -95,21 +93,10 @@ if (isset($_POST['login'])) {
                                 <input type="submit" name="login" value="Log In"
                                     class="cl-btn cl-btn-block cl-btn-primary">
 
-                                <!-- <span class="cl-d-block cl-text-left cl-my-4 cl-text-muted">&mdash; or login with
-                                    &mdash;</span>
-                                <a class="cl-btn cl-btn-block cl-py-2 btn-google" href="#">
-                                    <span class="icon-google cl-mr-3">
-                                        <svg class="cl-icon" viewBox="0 0 860 1024" style="vertical-align:-0.0625em"
-                                            aria-hidden="true" focusable="false">
-                                            <g transform="translate(0,960) scale(1,-1)">
-                                                <path
-                                                    d="M439 502H853Q856 485 858.0 467.5Q860 450 860 429Q860 335 830...595 203 624.5 232.0Q654 261 669 294Q684 327 688 351H439V502Z">
-                                                </path>
-                                            </g>
-                                        </svg>
-                                    </span>
-                                    Login with Google
-                                </a> -->
+                                <a href="register.php" class="cl-btn cl-btn-block cl-btn-primary"
+                                    style="color: white; text-decoration: none;">
+                                    Register
+                                </a>
                             </form>
                         </div>
                     </div>

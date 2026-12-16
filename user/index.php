@@ -19,6 +19,7 @@ $user = $user[0];
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <script>document.documentElement.classList.add('js')</script>
     <meta charset="utf-8">
@@ -112,22 +113,26 @@ $user = $user[0];
                         <span class="visually-hidden">Log out</span>
                     </a>
                     <button type="button" class="emp-cartpill" data-cart-open aria-label="Open cart">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M4 6h16l-1.4 8.1a2 2 0 0 1-2 1.7H7.4a2 2 0 0 1-2-1.7L4 6Z" stroke="currentColor"
-                                stroke-width="1.8" stroke-linejoin="round" />
-                            <circle cx="9" cy="20" r="1.4" fill="currentColor" />
-                            <circle cx="17" cy="20" r="1.4" fill="currentColor" />
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-shopping-cart preview-icon">
+                            <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" />
+                            <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" />
+                            <circle cx="18" cy="20" r="2" />
+                            <circle cx="8" cy="20" r="2" />
                         </svg>
                         <span class="emp-cartpill__label">Pesanan</span>
 
                     </button>
 
                     <a href="index.php?page=jual_produk" class="emp-cartpill">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M4 6h16l-1.4 8.1a2 2 0 0 1-2 1.7H7.4a2 2 0 0 1-2-1.7L4 6Z" stroke="currentColor"
-                                stroke-width="1.8" stroke-linejoin="round" />
-                            <circle cx="9" cy="20" r="1.4" fill="currentColor" />
-                            <circle cx="17" cy="20" r="1.4" fill="currentColor" />
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-store preview-icon">
+                            <path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" />
+                            <path
+                                d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" />
+                            <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" />
                         </svg>
                         <span class="emp-cartpill__label">Jual produk
                         </span>
@@ -135,11 +140,16 @@ $user = $user[0];
                     </a>
 
                     <a href="index.php?page=kelola_produk" class="emp-cartpill">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M4 6h16l-1.4 8.1a2 2 0 0 1-2 1.7H7.4a2 2 0 0 1-2-1.7L4 6Z" stroke="currentColor"
-                                stroke-width="1.8" stroke-linejoin="round" />
-                            <circle cx="9" cy="20" r="1.4" fill="currentColor" />
-                            <circle cx="17" cy="20" r="1.4" fill="currentColor" />
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-package-search preview-icon">
+                            <path d="M12 22V12" />
+                            <path d="M20.27 18.27 22 20" />
+                            <path
+                                d="M21 10.498V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l.98-.559" />
+                            <path d="M3.29 7 12 12l8.71-5" />
+                            <path d="m7.5 4.27 8.997 5.148" />
+                            <circle cx="18.5" cy="16.5" r="2.5" />
                         </svg>
                         <span class="emp-cartpill__label">Kelola produk
                         </span>
@@ -261,11 +271,17 @@ $user = $user[0];
                     <div class="foot__col">
                         <h3>Shop</h3>
                         <ul>
-                            <li><a href="#products" data-filter-link="electronics">Electronics</a></li>
-                            <li><a href="#products" data-filter-link="home">Home &amp; Living</a></li>
+                            <li> <?php foreach ($kategori as $kt) { ?>
+                                <li>
+                                    <a href="#products" data-filter-link="<?= $kt['id_kategori'] ?>">
+                                        <?= htmlspecialchars($kt['nama_kategori']) ?>
+                                    </a>
+                                </li>
+                            <?php } ?></li>
+                            <!-- <li><a href="#products" data-filter-link="home">Home &amp; Living</a></li>
                             <li><a href="#products" data-filter-link="fashion">Fashion</a></li>
                             <li><a href="#products" pwddata-filter-link="sports">Sports</a></li>
-                            <li><a href="#deals">Today's deals</a></li>
+                            <li><a href="#deals">Today's deals</a></li> -->
                         </ul>
                     </div>
                     <div class="foot__col">
@@ -323,29 +339,16 @@ $user = $user[0];
         <ul class="cart__items" data-cart-items></ul>
         <div class="cart__empty" data-cart-empty>
             <a href="index.php?page=riwayat_pesanan" class="emp-cartpill">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M4 6h16l-1.4 8.1a2 2 0 0 1-2 1.7H7.4a2 2 0 0 1-2-1.7L4 6Z" stroke="currentColor"
-                        stroke-width="1.8" stroke-linejoin="round" />
-                    <circle cx="9" cy="20" r="1.4" fill="currentColor" />
-                    <circle cx="17" cy="20" r="1.4" fill="currentColor" />
-                </svg>
                 <span class="emp-cartpill__label">Pesanan saya
                 </span>
                 <!-- <span class="emp-cartpill__count" data-cart-count>0</span> -->
             </a>
 
             <a href="index.php?page=pesanan_masuk" class="emp-cartpill">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M4 6h16l-1.4 8.1a2 2 0 0 1-2 1.7H7.4a2 2 0 0 1-2-1.7L4 6Z" stroke="currentColor"
-                        stroke-width="1.8" stroke-linejoin="round" />
-                    <circle cx="9" cy="20" r="1.4" fill="currentColor" />
-                    <circle cx="17" cy="20" r="1.4" fill="currentColor" />
-                </svg>
                 <span class="emp-cartpill__label">Pesanan masuk
                 </span>
                 <!-- <span class="emp-cartpill__count" data-cart-count>0</span> -->
             </a>
-            <p>Pesananmu kosong</p>
             <button type="button" class="btn-emp btn-emp--ghost" data-cart-close>Mulai belanja</button>
         </div>
 
@@ -361,4 +364,5 @@ $user = $user[0];
     <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
 </body>
+
 </html>
